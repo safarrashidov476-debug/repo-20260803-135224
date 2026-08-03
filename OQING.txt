@@ -1,0 +1,73 @@
+TIFLOGRAM - YAKUNIY TO'PLAM
+=============================
+
+BU ZIP ICHIDA 4 TA FAYL:
+
+  scripts/fix_accessibility.py   -> 6 ta TalkBack tuzatishi
+  scripts/fix_branding.py        -> Ilova nomi "Tiflogram" + paket nomi
+  .github/workflows/build-apk.yml -> Telegram kodini yuklab oladi,
+                                      tuzatishlarni qo'llaydi, APK
+                                      yig'adi, imzolaydi, Release qiladi
+  .github/workflows/fork-and-setup.yml -> (ixtiyoriy) kelajakda yangi
+                                      nusxa yaratish uchun
+
+E'TIBOR: apply-patch.yml va apply-branding.yml BU TO'PLAMDA YO'Q -
+ular olib tashlandi, chunki build-apk.yml o'zi ichida hammasini
+(yuklab olish + tuzatish + yig'ish) bitta joyda bajaradi.
+
+AGAR REPO'INGIZDA ESKI apply-patch.yml YOKI apply-branding.yml
+FAYLLARI BO'LSA - ULARNI O'CHIRIB TASHLANG (fayl ustida turib,
+savat/🗑 belgisini bosing -> Commit changes). Ular xato beraveradi,
+chunki bu repo'da Telegram manba kodi yo'q.
+
+============================================================
+MUHIM SHART - REPO PRIVATE BO'LISHI SHART!
+============================================================
+Settings -> General -> Danger Zone -> Change visibility ->
+Make private
+
+============================================================
+O'RNATISH QADAMLARI
+============================================================
+
+1. Repo'ga o'ting:
+   https://github.com/safarrashidov476-debug/Accessibility-Gram
+
+2. Repo Private ekanini tekshiring.
+
+3. Settings -> Actions -> General -> "Workflow permissions" ->
+   "Read and write permissions" -> Save.
+
+4. Eski apply-patch.yml / apply-branding.yml fayllari bo'lsa,
+   o'chiring (yuqoriga qarang).
+
+5. "Add file" -> "Upload files" -> ZIP ichidagi barcha fayllarni
+   papka tuzilishi bilan yuklang:
+     scripts/fix_accessibility.py
+     scripts/fix_branding.py
+     .github/workflows/build-apk.yml
+     .github/workflows/fork-and-setup.yml
+
+6. "Commit changes".
+
+7. "Actions" bo'limiga o'ting -> "Tiflogram - to'liq APK yig'ish"
+   -> "Run workflow" tugmasini bosing.
+
+8. Build 20-40 daqiqa davom etadi. Tugagach, "Artifacts" bo'limida
+   "tiflogram-signed" nomli tayyor APK bo'ladi, yoki "Releases"
+   bo'limida ham chiqadi.
+
+============================================================
+ESLATMALAR
+============================================================
+- google-services.json (Firebase push-bildirishnoma) qadami olib
+  tashlandi - so'ralganidek. Bu degani: push-bildirishnomalar
+  ishlamasligi mumkin, lekin ilova o'zi to'liq ishlaydi (xabar
+  yuborish, qabul qilish, TalkBack tuzatishlari va h.k.).
+  Agar Telegram'ning build.gradle fayli google-services plagini
+  majburiy talab qilsa, build shu joyda xato berishi mumkin -
+  agar shunday bo'lsa, menga xabar bering, muqobil yechim topamiz.
+
+- Agar "assembleAfatRelease" xato bersa, undan oldingi
+  "Mavjud build variantlarini ko'rsatish" qadamining logini
+  menga yuboring - to'g'ri nomni topib beraman.
